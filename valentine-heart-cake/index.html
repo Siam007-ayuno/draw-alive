@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heart Cake comes alive! | How to Draw Cute Valentine's Day for Kids</title>
+<style>
+:root{--speed:1}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#FFF0F3;color:#2B2118;text-align:center}
+main{max-width:560px;margin:0 auto;padding:20px 16px 32px}
+h1{font-size:clamp(30px,8vw,44px);margin:10px 0 2px;color:#8E1E3F}
+h2{font-size:24px;color:#8E1E3F;margin:28px 0 6px}
+.sub{color:#9C5A70;font-size:15px;margin:0 0 14px}
+.stage{position:relative;background:#FFFDF6;border:3px solid #F5B8C9;border-radius:24px;padding:8px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.veh-wrap svg{width:100%;height:auto;display:block}
+.bubble{position:absolute;top:6%;right:4%;background:#fff;border:3px solid #1A1A1A;border-radius:18px;padding:8px 14px;font-weight:800;font-size:22px;color:#D92B4F;opacity:0;transform:scale(.6);pointer-events:none;animation:pop calc(5s / var(--speed)) ease-in-out infinite}
+.bubble::after{content:"";position:absolute;left:18px;bottom:-12px;border:7px solid transparent;border-top-color:#1A1A1A}
+.bubble.show{opacity:1;transform:scale(1);animation:none}
+.hint{font-size:14px;color:#9C5A70;margin:12px 0 0}
+.speeds{display:flex;gap:8px;justify-content:center;margin:16px 0 0}
+.speeds button,.hear,.reset{display:inline-block;padding:12px 22px;font-size:18px;font-weight:800;font-family:inherit;color:#8E1E3F;background:#fff;border:3px solid #8E1E3F;border-radius:999px;cursor:pointer}
+.speeds button.on{background:#8E1E3F;color:#fff}
+.hear{margin-top:14px;color:#fff;background:#D92B4F;border-color:#1A1A1A;box-shadow:0 3px 0 #1A1A1A}
+.hear.beep{background:#FF6B9D;margin-left:8px}
+.hear:active{transform:translateY(2px);box-shadow:0 1px 0 #1A1A1A}
+.hear:disabled{opacity:.65;cursor:default}
+.drawline{font-size:19px;font-weight:700;margin:16px 0 4px}
+.tip{font-size:15px;color:#5A4632;margin:4px 0 0;line-height:1.5}
+.fact{font-size:15px;color:#8E1E3F;background:#FFF7E6;border:2px solid #F0D9A0;border-radius:14px;padding:10px 12px;line-height:1.5;margin:14px 0 0}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left}
+.stepcard{background:#FFFDF6;border:2px solid #F5B8C9;border-radius:16px;padding:8px}
+.stepcard.active{border-color:#D92B4F;background:#FFF0F3;box-shadow:0 0 0 2px rgba(47,109,179,.35)}
+.stepcard svg{width:100%;height:auto;display:block}
+.stepcard b{display:block;font-size:15px;color:#8E1E3F;margin:2px 0}
+.stepcard p{font-size:13.5px;line-height:1.45;margin:2px 0 0;color:#333}
+.palette{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:10px 0}
+.swatch{width:48px;height:48px;border-radius:50%;border:3px solid #1A1A1A;cursor:pointer;padding:0}
+.swatch.on{outline:4px solid #F5A623;outline-offset:2px}
+.paintbox{background:#fff;border:3px solid #F5B8C9;border-radius:24px;padding:8px}
+.paintbox svg{width:100%;height:auto;display:block}
+.paint-region{cursor:pointer}
+.reset{margin-top:12px;background:#fff}
+footer{margin-top:22px;font-size:13px;color:#9C5A70}
+footer a{color:#D92B4F}
+@keyframes pop{0%,82%,100%{opacity:0;transform:scale(.6) translateY(8px)}86%,94%{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}95.5%{transform:scaleY(.06)}97%{transform:scaleY(1)}}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink calc(4.2s / var(--speed)) infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.veh-bob{animation:bob calc(3.2s / var(--speed)) ease-in-out infinite}
+@keyframes drawStroke{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes fadeFill{from{fill-opacity:0}to{fill-opacity:1}}
+.draw-stroke{stroke-dasharray:100;stroke-dashoffset:100;animation:drawStroke calc(var(--ddur,0.35s) / var(--speed)) linear calc(var(--ddelay,0s) / var(--speed)) both}
+.draw-fill{animation:fadeFill calc(var(--fdur,0.3s) / var(--speed)) ease calc(var(--fdelay,0s) / var(--speed)) both}
+.draw-stroke.draw-fill{animation:drawStroke calc(var(--ddur,0.35s) / var(--speed)) linear calc(var(--ddelay,0s) / var(--speed)) both,fadeFill calc(var(--fdur,0.3s) / var(--speed)) ease calc(var(--fdelay,0s) / var(--speed)) both}
+@keyframes drive{0%,100%{transform:translateY(0)}30%{transform:translateY(-26px)}55%{transform:translateY(0)}75%{transform:translateY(-12px)}}
+.veh-wrap.drive{animation:drive calc(.8s / var(--speed)) ease}
+.veh-wrap.drive @keyframes roadmove{from{background-position-x:0}to{background-position-x:-44px}}
+@media (prefers-reduced-motion:reduce){.eye,.veh-bob,.bubble{animation:none}.bubble{opacity:1;transform:scale(1)}.veh-wrap.drive{animation:none!important}.draw-stroke,.draw-fill{animation:none!important;stroke-dasharray:none;stroke-dashoffset:0;fill-opacity:1}}
+</style>
+</head>
+<body>
+<main>
+<h1>Heart Cake</h1>
+<p class="sub">Tap the drawing &mdash; it hops and says hello!</p>
+<div class="stage" id="stage">
+<div class="bubble" id="bubble">Yum yum!</div>
+<div class="veh-wrap" id="wrap">
+<svg viewBox="0 0 1000 1000" role="img" aria-label="Heart Cake" xmlns="http://www.w3.org/2000/svg">
+  <g class="veh-bob">
+    <polygon class="draw-stroke draw-fill" pathLength="100" style="--ddelay:0.00s;--ddur:0.35s;--fdelay:0.35s;--fdur:0.30s" data-step="0" data-start="0.00" data-end="0.65" points="500,456.9 501.1,448.2 508.3,424.5 526.4,392.6 557.4,361.6 599.9,340.3 649.6,335.1 699.8,348.8 743.0,379.7 772.2,423.6 782.5,474.6 772.2,527.5 743.0,578.7 699.8,626.9 649.6,672.1 599.9,714.8 557.4,754.8 526.4,790.6 508.3,819.6 501.1,838.7 500,845.4 498.9,838.7 491.7,819.6 473.6,790.6 442.6,754.8 400.1,714.8 350.4,672.1 300.2,626.9 257.0,578.7 227.8,527.5 217.5,474.6 227.8,423.6 257.0,379.7 300.2,348.8 350.4,335.1 400.1,340.3 442.6,361.6 473.6,392.6 491.7,424.5 498.9,448.2" fill="#FF9EBB" stroke="#1A1A1A" stroke-width="14" stroke-linejoin="round"/>
+    <ellipse class="draw-fill" style="--fdelay:0.70s;--fdur:0.30s" data-step="0" data-start="0.70" data-end="1.00" cx="500" cy="799" rx="285" ry="51" fill="#B8E3F0" stroke="none"/><ellipse class="draw-stroke" pathLength="100" style="--ddelay:0.35s;--ddur:0.35s" data-step="0" data-start="0.35" data-end="0.70" cx="500" cy="799" rx="278" ry="44" fill="none" stroke="#1A1A1A" stroke-width="14"/>
+    <polygon class="draw-stroke draw-fill" pathLength="100" style="--ddelay:0.70s;--ddur:0.35s;--fdelay:1.05s;--fdur:0.30s" data-step="1" data-start="0.70" data-end="1.35" points="500,471.1 500.9,464.2 506.6,445.6 520.8,420.4 545.2,396.0 578.7,379.2 617.8,375.2 657.4,385.9 691.4,410.3 714.4,444.8 722.5,485.0 714.4,526.6 691.4,567.0 657.4,605.0 617.8,640.6 578.7,674.2 545.2,705.7 520.8,733.9 506.6,756.7 500.9,771.8 500,777 499.1,771.8 493.4,756.7 479.2,733.9 454.8,705.7 421.3,674.2 382.2,640.6 342.6,605.0 308.6,567.0 285.6,526.6 277.5,485.0 285.6,444.8 308.6,410.3 342.6,385.9 382.2,375.2 421.3,379.2 454.8,396.0 479.2,420.4 493.4,445.6 499.1,464.2" fill="#FFF3D6" stroke="#1A1A1A" stroke-width="14" stroke-linejoin="round"/>
+    <ellipse class="draw-fill" style="--fdelay:1.40s;--fdur:0.30s" data-step="1" data-start="1.40" data-end="1.70" cx="345" cy="345" rx="52" ry="52" fill="#FFFFFF" stroke="none"/><ellipse class="draw-stroke" pathLength="100" style="--ddelay:1.05s;--ddur:0.35s" data-step="1" data-start="1.05" data-end="1.40" cx="345" cy="345" rx="45" ry="45" fill="none" stroke="#1A1A1A" stroke-width="14"/>
+    <ellipse class="draw-fill" style="--fdelay:1.75s;--fdur:0.30s" data-step="1" data-start="1.75" data-end="2.05" cx="430" cy="300" rx="56" ry="56" fill="#FFFFFF" stroke="none"/><ellipse class="draw-stroke" pathLength="100" style="--ddelay:1.40s;--ddur:0.35s" data-step="1" data-start="1.40" data-end="1.75" cx="430" cy="300" rx="49" ry="49" fill="none" stroke="#1A1A1A" stroke-width="14"/>
+    <ellipse class="draw-fill" style="--fdelay:2.10s;--fdur:0.30s" data-step="1" data-start="2.10" data-end="2.40" cx="500" cy="365" rx="54" ry="54" fill="#FFFFFF" stroke="none"/><ellipse class="draw-stroke" pathLength="100" style="--ddelay:1.75s;--ddur:0.35s" data-step="1" data-start="1.75" data-end="2.10" cx="500" cy="365" rx="47" ry="47" fill="none" stroke="#1A1A1A" stroke-width="14"/>
+    <ellipse class="draw-fill" style="--fdelay:2.45s;--fdur:0.30s" data-step="1" data-start="2.45" data-end="2.75" cx="575" cy="300" rx="56" ry="56" fill="#FFFFFF" stroke="none"/><ellipse class="draw-stroke" pathLength="100" style="--ddelay:2.10s;--ddur:0.35s" data-step="1" data-start="2.10" data-end="2.45" cx="575" cy="300" rx="49" ry="49" fill="none" stroke="#1A1A1A" stroke-width="14"/>
+    <ellipse class="draw-fill" style="--fdelay:2.80s;--fdur:0.30s" data-step="1" data-start="2.80" data-end="3.10" cx="660" cy="345" rx="52" ry="52" fill="#FFFFFF" stroke="none"/><ellipse class="draw-stroke" pathLength="100" style="--ddelay:2.45s;--ddur:0.35s" data-step="1" data-start="2.45" data-end="2.80" cx="660" cy="345" rx="45" ry="45" fill="none" stroke="#1A1A1A" stroke-width="14"/>
+    <rect class="draw-fill" style="--fdelay:3.15s;--fdur:0.30s" data-step="1" data-start="3.15" data-end="3.45" x="372" y="205" width="36" height="100" rx="12" fill="#7EC8E3" stroke="none"/><rect class="draw-stroke" pathLength="100" style="--ddelay:2.80s;--ddur:0.35s" data-step="1" data-start="2.80" data-end="3.15" x="379" y="212" width="22" height="86" rx="5" fill="none" stroke="#1A1A1A" stroke-width="14"/>
+    <rect class="draw-fill" style="--fdelay:3.50s;--fdur:0.30s" data-step="1" data-start="3.50" data-end="3.80" x="482" y="175" width="36" height="110" rx="12" fill="#F06292" stroke="none"/><rect class="draw-stroke" pathLength="100" style="--ddelay:3.15s;--ddur:0.35s" data-step="1" data-start="3.15" data-end="3.50" x="489" y="182" width="22" height="96" rx="5" fill="none" stroke="#1A1A1A" stroke-width="14"/>
+    <rect class="draw-fill" style="--fdelay:3.85s;--fdur:0.30s" data-step="1" data-start="3.85" data-end="4.15" x="592" y="205" width="36" height="100" rx="12" fill="#FFC93C" stroke="none"/><rect class="draw-stroke" pathLength="100" style="--ddelay:3.50s;--ddur:0.35s" data-step="1" data-start="3.50" data-end="3.85" x="599" y="212" width="22" height="86" rx="5" fill="none" stroke="#1A1A1A" stroke-width="14"/>
+    <ellipse class="draw-fill" style="--fdelay:4.20s;--fdur:0.30s" data-step="1" data-start="4.20" data-end="4.50" cx="390" cy="179" rx="16" ry="29" fill="#FFB74D" stroke="none"/><ellipse class="draw-stroke" pathLength="100" style="--ddelay:3.85s;--ddur:0.35s" data-step="1" data-start="3.85" data-end="4.20" cx="390" cy="179" rx="9" ry="22" fill="none" stroke="#1A1A1A" stroke-width="14"/>
+    <ellipse class="draw-fill" style="--fdelay:4.55s;--fdur:0.30s" data-step="1" data-start="4.55" data-end="4.85" cx="500" cy="148" rx="16" ry="30" fill="#FFB74D" stroke="none"/><ellipse class="draw-stroke" pathLength="100" style="--ddelay:4.20s;--ddur:0.35s" data-step="1" data-start="4.20" data-end="4.55" cx="500" cy="148" rx="9" ry="23" fill="none" stroke="#1A1A1A" stroke-width="14"/>
+    <ellipse class="draw-fill" style="--fdelay:4.90s;--fdur:0.30s" data-step="1" data-start="4.90" data-end="5.20" cx="610" cy="179" rx="16" ry="29" fill="#FFB74D" stroke="none"/><ellipse class="draw-stroke" pathLength="100" style="--ddelay:4.55s;--ddur:0.35s" data-step="1" data-start="4.55" data-end="4.90" cx="610" cy="179" rx="9" ry="22" fill="none" stroke="#1A1A1A" stroke-width="14"/>
+    <g class="eye"><ellipse class="draw-fill" style="--fdelay:5.25s;--fdur:0.30s" data-step="2" data-start="5.25" data-end="5.55" cx="448" cy="540" rx="28" ry="28" fill="#FFFFFF" stroke="none"/><ellipse class="draw-stroke" pathLength="100" style="--ddelay:4.90s;--ddur:0.35s" data-step="2" data-start="4.90" data-end="5.25" cx="448" cy="540" rx="21" ry="21" fill="none" stroke="#1A1A1A" stroke-width="14"/><ellipse class="draw-fill" style="--fdelay:5.25s;--fdur:0.30s" data-step="2" data-start="5.25" data-end="5.55" cx="448" cy="543" rx="15" ry="15" fill="#1A1A1A" stroke="none"/><ellipse class="draw-fill" style="--fdelay:5.55s;--fdur:0.30s" data-step="2" data-start="5.55" data-end="5.85" cx="441" cy="533" rx="5" ry="5" fill="#FFFFFF" stroke="none"/></g>
+    <g class="eye"><ellipse class="draw-fill" style="--fdelay:6.20s;--fdur:0.30s" data-step="2" data-start="6.20" data-end="6.50" cx="552" cy="540" rx="28" ry="28" fill="#FFFFFF" stroke="none"/><ellipse class="draw-stroke" pathLength="100" style="--ddelay:5.85s;--ddur:0.35s" data-step="2" data-start="5.85" data-end="6.20" cx="552" cy="540" rx="21" ry="21" fill="none" stroke="#1A1A1A" stroke-width="14"/><ellipse class="draw-fill" style="--fdelay:6.20s;--fdur:0.30s" data-step="2" data-start="6.20" data-end="6.50" cx="552" cy="543" rx="15" ry="15" fill="#1A1A1A" stroke="none"/><ellipse class="draw-fill" style="--fdelay:6.50s;--fdur:0.30s" data-step="2" data-start="6.50" data-end="6.80" cx="545" cy="533" rx="5" ry="5" fill="#FFFFFF" stroke="none"/></g>
+    <path class="draw-stroke" pathLength="100" style="--ddelay:6.80s;--ddur:0.35s" data-step="2" data-start="6.80" data-end="7.15" d="M 547.0 614.0 A 50 36.5 0 0 1 453.0 614.0" fill="none" stroke="#1A1A1A" stroke-width="12" stroke-linecap="round"/>
+    <circle class="draw-fill" style="--fdelay:7.15s;--fdur:0.30s" data-step="2" data-start="7.15" data-end="7.45" cx="398" cy="600" r="17" fill="#FFB3C1"/>
+    <circle class="draw-fill" style="--fdelay:7.45s;--fdur:0.30s" data-step="2" data-start="7.45" data-end="7.75" cx="602" cy="600" r="17" fill="#FFB3C1"/>
+    <ellipse class="draw-fill" style="--fdelay:8.10s;--fdur:0.30s" data-step="3" data-start="8.10" data-end="8.40" cx="338" cy="520" rx="32" ry="32" fill="#D90429" stroke="none"/><ellipse class="draw-stroke" pathLength="100" style="--ddelay:7.75s;--ddur:0.35s" data-step="3" data-start="7.75" data-end="8.10" cx="338" cy="520" rx="25" ry="25" fill="none" stroke="#1A1A1A" stroke-width="14"/>
+    <polyline class="draw-stroke" pathLength="100" style="--ddelay:8.10s;--ddur:0.35s" data-step="3" data-start="8.10" data-end="8.45" points="338,492 362,452" fill="none" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse class="draw-fill" style="--fdelay:8.80s;--fdur:0.30s" data-step="3" data-start="8.80" data-end="9.10" cx="665" cy="520" rx="32" ry="32" fill="#D90429" stroke="none"/><ellipse class="draw-stroke" pathLength="100" style="--ddelay:8.45s;--ddur:0.35s" data-step="3" data-start="8.45" data-end="8.80" cx="665" cy="520" rx="25" ry="25" fill="none" stroke="#1A1A1A" stroke-width="14"/>
+    <polyline class="draw-stroke" pathLength="100" style="--ddelay:8.80s;--ddur:0.35s" data-step="3" data-start="8.80" data-end="9.15" points="665,492 642,452" fill="none" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon class="draw-stroke draw-fill" pathLength="100" style="--ddelay:9.15s;--ddur:0.35s;--fdelay:9.50s;--fdur:0.30s" data-step="3" data-start="9.15" data-end="9.80" points="447.5,678 445.8,679.6 443.1,680.5 439.5,680.6 435.1,679.9 430.3,678.4 425.1,676.3 420,673.7 415.1,670.6 410.7,667.2 407.1,663.7 404.3,660.2 402.5,657.0 401.9,654.3 402.5,652 404.2,650.4 406.9,649.5 410.5,649.4 414.9,650.1 419.7,651.6 424.9,653.7 430,656.3 434.9,659.4 439.3,662.8 442.9,666.3 445.7,669.8 447.5,673.0 448.1,675.7" fill="#7EC8E3" stroke="#1A1A1A" stroke-width="14" stroke-linejoin="round"/>
+    <polygon class="draw-stroke draw-fill" pathLength="100" style="--ddelay:9.50s;--ddur:0.35s;--fdelay:9.85s;--fdur:0.30s" data-step="3" data-start="9.50" data-end="10.15" points="523.6,689.0 523.9,691.3 523.1,694.0 521.1,697.1 518,700.2 514.0,703.4 509.4,706.4 504.2,709.1 498.9,711.3 493.6,712.9 488.6,713.9 484.2,714.2 480.6,713.8 478.0,712.7 476.4,711.0 476.1,708.7 476.9,706.0 478.9,702.9 482,699.8 486.0,696.6 490.6,693.6 495.8,690.9 501.1,688.7 506.4,687.1 511.4,686.1 515.8,685.8 519.4,686.2 522.0,687.3" fill="#E63950" stroke="#1A1A1A" stroke-width="14" stroke-linejoin="round"/>
+    <polygon class="draw-stroke draw-fill" pathLength="100" style="--ddelay:9.85s;--ddur:0.35s;--fdelay:10.20s;--fdur:0.30s" data-step="3" data-start="9.85" data-end="10.50" points="597.9,681.7 596.0,683 593.2,683.4 589.6,682.8 585.4,681.4 580.9,679.2 576.2,676.2 571.6,672.7 567.3,668.7 563.6,664.7 560.6,660.6 558.4,656.7 557.3,653.3 557.2,650.4 558.1,648.3 560.0,647 562.8,646.6 566.4,647.2 570.6,648.6 575.1,650.8 579.8,653.8 584.4,657.3 588.7,661.3 592.4,665.3 595.4,669.4 597.6,673.3 598.7,676.7 598.8,679.6" fill="#5FBF77" stroke="#1A1A1A" stroke-width="14" stroke-linejoin="round"/>
+    <polygon class="draw-stroke draw-fill" pathLength="100" style="--ddelay:10.20s;--ddur:0.35s;--fdelay:10.55s;--fdur:0.30s" data-step="3" data-start="10.20" data-end="10.85" points="379.7,566.2 380.4,568.4 380.2,571.2 378.9,574.3 376.7,577.8 373.7,581.4 370.0,584.9 365.7,588.2 361.2,591.0 356.6,593.4 352.2,595.0 348.2,595.9 344.8,596.0 342.1,595.2 340.3,593.8 339.6,591.6 339.8,588.8 341.1,585.7 343.3,582.2 346.3,578.6 350.0,575.1 354.3,571.8 358.8,569.0 363.4,566.6 367.8,565.0 371.8,564.1 375.2,564.0 377.9,564.8" fill="#FFC93C" stroke="#1A1A1A" stroke-width="14" stroke-linejoin="round"/>
+    <polygon class="draw-stroke draw-fill" pathLength="100" style="--ddelay:10.55s;--ddur:0.35s;--fdelay:10.90s;--fdur:0.30s" data-step="3" data-start="10.55" data-end="11.20" points="664.7,593.8 662.9,595.2 660.2,596.0 656.8,595.9 652.8,595.0 648.4,593.4 643.8,591.0 639.3,588.2 635.0,584.9 631.3,581.4 628.3,577.8 626.1,574.3 624.8,571.2 624.6,568.4 625.3,566.2 627.1,564.8 629.8,564.0 633.2,564.1 637.2,565.0 641.6,566.6 646.2,569.0 650.7,571.8 655.0,575.1 658.7,578.6 661.7,582.2 663.9,585.7 665.2,588.8 665.4,591.6" fill="#B388FF" stroke="#1A1A1A" stroke-width="14" stroke-linejoin="round"/>
+    <polygon class="draw-stroke draw-fill" pathLength="100" style="--ddelay:10.90s;--ddur:0.35s;--fdelay:11.25s;--fdur:0.30s" data-step="3" data-start="10.90" data-end="11.55" points="205,324.7 205.6,321.8 209.4,315.3 217.4,310.2 227.7,310.4 236.5,316.8 240,326.9 236.5,337.7 227.7,347.6 217.4,356.6 209.4,364.6 205.6,370.5 205,372.8 204.4,370.5 200.6,364.6 192.6,356.6 182.3,347.6 173.5,337.7 170,326.9 173.5,316.8 182.3,310.4 192.6,310.2 200.6,315.3 204.4,321.8" fill="#F06292" stroke="#1A1A1A" stroke-width="14" stroke-linejoin="round"/>
+    <polygon class="draw-stroke draw-fill" pathLength="100" style="--ddelay:11.25s;--ddur:0.35s;--fdelay:11.60s;--fdur:0.30s" data-step="3" data-start="11.25" data-end="11.90" points="800,315.3 800.5,312.7 803.9,307.0 811.0,302.5 820.1,302.7 827.9,308.3 831,317.2 827.9,326.8 820.1,335.6 811.0,343.6 803.9,350.6 800.5,355.9 800,357.9 799.5,355.9 796.1,350.6 789.0,343.6 779.9,335.6 772.1,326.8 769,317.2 772.1,308.3 779.9,302.7 789.0,302.5 796.1,307.0 799.5,312.7" fill="#FF8FAB" stroke="#1A1A1A" stroke-width="14" stroke-linejoin="round"/>
+    <polygon class="draw-stroke draw-fill" pathLength="100" style="--ddelay:11.60s;--ddur:0.35s;--fdelay:11.95s;--fdur:0.30s" data-step="3" data-start="11.60" data-end="12.25" points="230,163 237.3,182.7 257,190 237.3,197.3 230,217 222.7,197.3 203,190 222.7,182.7" fill="#FFC93C" stroke="#1A1A1A" stroke-width="14" stroke-linejoin="round"/>
+    <polygon class="draw-stroke draw-fill" pathLength="100" style="--ddelay:11.95s;--ddur:0.35s;--fdelay:12.30s;--fdur:0.30s" data-step="3" data-start="11.95" data-end="12.60" points="775,160 781.7,178.3 800,185 781.7,191.7 775,210 768.3,191.7 750,185 768.3,178.3" fill="#FFC93C" stroke="#1A1A1A" stroke-width="14" stroke-linejoin="round"/>
+  </g>
+</svg>
+</div>
+</div>
+<p class="hint">&#128070; Tap the drawing to make it hop!</p>
+<div class="speeds" role="group" aria-label="Replay speed">
+<button type="button" data-speed="0.4">Slow</button>
+<button type="button" data-speed="1" class="on">Normal</button>
+<button type="button" data-speed="1.5">Fast</button>
+</div>
+<p><button class="hear" id="hear" type="button">Hear it!</button> <button class="hear beep" id="beep" type="button">Yum yum!</button></p>
+<p class="drawline">Draw it in the book!</p>
+<p class="tip">Draw one giant heart and a plate under it.</p>
+<p class="fact">Did you know? Heart-shaped cakes are a sweet Valentine&#x27;s Day treat in many lands.</p>
+<h2>Draw it step by step</h2>
+<p class="sub">The same 4 steps as the book &mdash; follow them at your own speed.</p>
+<div class="steps">
+<div class="stepcard"><svg viewBox="0 0 1000 1000" role="img" aria-label="Step 1" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="500,456.9 501.1,448.2 508.3,424.5 526.4,392.6 557.4,361.6 599.9,340.3 649.6,335.1 699.8,348.8 743.0,379.7 772.2,423.6 782.5,474.6 772.2,527.5 743.0,578.7 699.8,626.9 649.6,672.1 599.9,714.8 557.4,754.8 526.4,790.6 508.3,819.6 501.1,838.7 500,845.4 498.9,838.7 491.7,819.6 473.6,790.6 442.6,754.8 400.1,714.8 350.4,672.1 300.2,626.9 257.0,578.7 227.8,527.5 217.5,474.6 227.8,423.6 257.0,379.7 300.2,348.8 350.4,335.1 400.1,340.3 442.6,361.6 473.6,392.6 491.7,424.5 498.9,448.2" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="14" stroke-linejoin="round"/>
+    <ellipse cx="500" cy="799" rx="285" ry="51" fill="#FFFFFF" stroke="none"/><ellipse cx="500" cy="799" rx="278" ry="44" fill="none" stroke="#1A1A1A" stroke-width="14"/>
+</svg><b>Step 1</b><p>Draw one giant heart and a plate under it.</p></div>
+<div class="stepcard"><svg viewBox="0 0 1000 1000" role="img" aria-label="Step 2" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="500,456.9 501.1,448.2 508.3,424.5 526.4,392.6 557.4,361.6 599.9,340.3 649.6,335.1 699.8,348.8 743.0,379.7 772.2,423.6 782.5,474.6 772.2,527.5 743.0,578.7 699.8,626.9 649.6,672.1 599.9,714.8 557.4,754.8 526.4,790.6 508.3,819.6 501.1,838.7 500,845.4 498.9,838.7 491.7,819.6 473.6,790.6 442.6,754.8 400.1,714.8 350.4,672.1 300.2,626.9 257.0,578.7 227.8,527.5 217.5,474.6 227.8,423.6 257.0,379.7 300.2,348.8 350.4,335.1 400.1,340.3 442.6,361.6 473.6,392.6 491.7,424.5 498.9,448.2" fill="#EFEFEF" stroke="#BFBFBF" stroke-width="14" stroke-linejoin="round"/>
+    <ellipse cx="500" cy="799" rx="285" ry="51" fill="#EFEFEF" stroke="none"/><ellipse cx="500" cy="799" rx="278" ry="44" fill="none" stroke="#BFBFBF" stroke-width="14"/>
+    <polygon points="500,471.1 500.9,464.2 506.6,445.6 520.8,420.4 545.2,396.0 578.7,379.2 617.8,375.2 657.4,385.9 691.4,410.3 714.4,444.8 722.5,485.0 714.4,526.6 691.4,567.0 657.4,605.0 617.8,640.6 578.7,674.2 545.2,705.7 520.8,733.9 506.6,756.7 500.9,771.8 500,777 499.1,771.8 493.4,756.7 479.2,733.9 454.8,705.7 421.3,674.2 382.2,640.6 342.6,605.0 308.6,567.0 285.6,526.6 277.5,485.0 285.6,444.8 308.6,410.3 342.6,385.9 382.2,375.2 421.3,379.2 454.8,396.0 479.2,420.4 493.4,445.6 499.1,464.2" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="14" stroke-linejoin="round"/>
+    <ellipse cx="345" cy="345" rx="52" ry="52" fill="#FFFFFF" stroke="none"/><ellipse cx="345" cy="345" rx="45" ry="45" fill="none" stroke="#1A1A1A" stroke-width="14"/>
+    <ellipse cx="430" cy="300" rx="56" ry="56" fill="#FFFFFF" stroke="none"/><ellipse cx="430" cy="300" rx="49" ry="49" fill="none" stroke="#1A1A1A" stroke-width="14"/>
+    <ellipse cx="500" cy="365" rx="54" ry="54" fill="#FFFFFF" stroke="none"/><ellipse cx="500" cy="365" rx="47" ry="47" fill="none" stroke="#1A1A1A" stroke-width="14"/>
+    <ellipse cx="575" cy="300" rx="56" ry="56" fill="#FFFFFF" stroke="none"/><ellipse cx="575" cy="300" rx="49" ry="49" fill="none" stroke="#1A1A1A" stroke-width="14"/>
+    <ellipse cx="660" cy="345" rx="52" ry="52" fill="#FFFFFF" stroke="none"/><ellipse cx="660" cy="345" rx="45" ry="45" fill="none" stroke="#1A1A1A" stroke-width="14"/>
+    <rect x="372" y="205" width="36" height="100" rx="12" fill="#FFFFFF" stroke="none"/><rect x="379" y="212" width="22" height="86" rx="5" fill="none" stroke="#1A1A1A" stroke-width="14"/>
+    <rect x="482" y="175" width="36" height="110" rx="12" fill="#FFFFFF" stroke="none"/><rect x="489" y="182" width="22" height="96" rx="5" fill="none" stroke="#1A1A1A" stroke-width="14"/>
+    <rect x="592" y="205" width="36" height="100" rx="12" fill="#FFFFFF" stroke="none"/><rect x="599" y="212" width="22" height="86" rx="5" fill="none" stroke="#1A1A1A" stroke-width="14"/>
+    <ellipse cx="390" cy="179" rx="16" ry="29" fill="#FFFFFF" stroke="none"/><ellipse cx="390" cy="179" rx="9" ry="22" fill="none" stroke="#1A1A1A" stroke-width="14"/>
+    <ellipse cx="500" cy="148" rx="16" ry="30" fill="#FFFFFF" stroke="none"/><ellipse cx="500" cy="148" rx="9" ry="23" fill="none" stroke="#1A1A1A" stroke-width="14"/>
+    <ellipse cx="610" cy="179" rx="16" ry="29" fill="#FFFFFF" stroke="none"/><ellipse cx="610" cy="179" rx="9" ry="22" fill="none" stroke="#1A1A1A" stroke-width="14"/>
+</svg><b>Step 2</b><p>Add a cream heart, white icing and three candles.</p></div>
+<div class="stepcard"><svg viewBox="0 0 1000 1000" role="img" aria-label="Step 3" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="500,456.9 501.1,448.2 508.3,424.5 526.4,392.6 557.4,361.6 599.9,340.3 649.6,335.1 699.8,348.8 743.0,379.7 772.2,423.6 782.5,474.6 772.2,527.5 743.0,578.7 699.8,626.9 649.6,672.1 599.9,714.8 557.4,754.8 526.4,790.6 508.3,819.6 501.1,838.7 500,845.4 498.9,838.7 491.7,819.6 473.6,790.6 442.6,754.8 400.1,714.8 350.4,672.1 300.2,626.9 257.0,578.7 227.8,527.5 217.5,474.6 227.8,423.6 257.0,379.7 300.2,348.8 350.4,335.1 400.1,340.3 442.6,361.6 473.6,392.6 491.7,424.5 498.9,448.2" fill="#EFEFEF" stroke="#BFBFBF" stroke-width="14" stroke-linejoin="round"/>
+    <ellipse cx="500" cy="799" rx="285" ry="51" fill="#EFEFEF" stroke="none"/><ellipse cx="500" cy="799" rx="278" ry="44" fill="none" stroke="#BFBFBF" stroke-width="14"/>
+    <polygon points="500,471.1 500.9,464.2 506.6,445.6 520.8,420.4 545.2,396.0 578.7,379.2 617.8,375.2 657.4,385.9 691.4,410.3 714.4,444.8 722.5,485.0 714.4,526.6 691.4,567.0 657.4,605.0 617.8,640.6 578.7,674.2 545.2,705.7 520.8,733.9 506.6,756.7 500.9,771.8 500,777 499.1,771.8 493.4,756.7 479.2,733.9 454.8,705.7 421.3,674.2 382.2,640.6 342.6,605.0 308.6,567.0 285.6,526.6 277.5,485.0 285.6,444.8 308.6,410.3 342.6,385.9 382.2,375.2 421.3,379.2 454.8,396.0 479.2,420.4 493.4,445.6 499.1,464.2" fill="#EFEFEF" stroke="#BFBFBF" stroke-width="14" stroke-linejoin="round"/>
+    <ellipse cx="345" cy="345" rx="52" ry="52" fill="#EFEFEF" stroke="none"/><ellipse cx="345" cy="345" rx="45" ry="45" fill="none" stroke="#BFBFBF" stroke-width="14"/>
+    <ellipse cx="430" cy="300" rx="56" ry="56" fill="#EFEFEF" stroke="none"/><ellipse cx="430" cy="300" rx="49" ry="49" fill="none" stroke="#BFBFBF" stroke-width="14"/>
+    <ellipse cx="500" cy="365" rx="54" ry="54" fill="#EFEFEF" stroke="none"/><ellipse cx="500" cy="365" rx="47" ry="47" fill="none" stroke="#BFBFBF" stroke-width="14"/>
+    <ellipse cx="575" cy="300" rx="56" ry="56" fill="#EFEFEF" stroke="none"/><ellipse cx="575" cy="300" rx="49" ry="49" fill="none" stroke="#BFBFBF" stroke-width="14"/>
+    <ellipse cx="660" cy="345" rx="52" ry="52" fill="#EFEFEF" stroke="none"/><ellipse cx="660" cy="345" rx="45" ry="45" fill="none" stroke="#BFBFBF" stroke-width="14"/>
+    <rect x="372" y="205" width="36" height="100" rx="12" fill="#EFEFEF" stroke="none"/><rect x="379" y="212" width="22" height="86" rx="5" fill="none" stroke="#BFBFBF" stroke-width="14"/>
+    <rect x="482" y="175" width="36" height="110" rx="12" fill="#EFEFEF" stroke="none"/><rect x="489" y="182" width="22" height="96" rx="5" fill="none" stroke="#BFBFBF" stroke-width="14"/>
+    <rect x="592" y="205" width="36" height="100" rx="12" fill="#EFEFEF" stroke="none"/><rect x="599" y="212" width="22" height="86" rx="5" fill="none" stroke="#BFBFBF" stroke-width="14"/>
+    <ellipse cx="390" cy="179" rx="16" ry="29" fill="#EFEFEF" stroke="none"/><ellipse cx="390" cy="179" rx="9" ry="22" fill="none" stroke="#BFBFBF" stroke-width="14"/>
+    <ellipse cx="500" cy="148" rx="16" ry="30" fill="#EFEFEF" stroke="none"/><ellipse cx="500" cy="148" rx="9" ry="23" fill="none" stroke="#BFBFBF" stroke-width="14"/>
+    <ellipse cx="610" cy="179" rx="16" ry="29" fill="#EFEFEF" stroke="none"/><ellipse cx="610" cy="179" rx="9" ry="22" fill="none" stroke="#BFBFBF" stroke-width="14"/>
+    <ellipse cx="448" cy="540" rx="28" ry="28" fill="#FFFFFF" stroke="none"/><ellipse cx="448" cy="540" rx="21" ry="21" fill="none" stroke="#1A1A1A" stroke-width="14"/>
+    <ellipse cx="448" cy="543" rx="15" ry="15" fill="#FFFFFF" stroke="none"/>
+    <ellipse cx="441" cy="533" rx="5" ry="5" fill="#FFFFFF" stroke="none"/>
+    <ellipse cx="552" cy="540" rx="28" ry="28" fill="#FFFFFF" stroke="none"/><ellipse cx="552" cy="540" rx="21" ry="21" fill="none" stroke="#1A1A1A" stroke-width="14"/>
+    <ellipse cx="552" cy="543" rx="15" ry="15" fill="#FFFFFF" stroke="none"/>
+    <ellipse cx="545" cy="533" rx="5" ry="5" fill="#FFFFFF" stroke="none"/>
+    <path d="M 547.0 614.0 A 50 36.5 0 0 1 453.0 614.0" fill="none" stroke="#1A1A1A" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="398" cy="600" r="17" fill="#D9D9D9"/>
+    <circle cx="602" cy="600" r="17" fill="#D9D9D9"/>
+</svg><b>Step 3</b><p>Draw big eyes, a smile and pink cheeks.</p></div>
+<div class="stepcard"><svg viewBox="0 0 1000 1000" role="img" aria-label="Step 4" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="500,456.9 501.1,448.2 508.3,424.5 526.4,392.6 557.4,361.6 599.9,340.3 649.6,335.1 699.8,348.8 743.0,379.7 772.2,423.6 782.5,474.6 772.2,527.5 743.0,578.7 699.8,626.9 649.6,672.1 599.9,714.8 557.4,754.8 526.4,790.6 508.3,819.6 501.1,838.7 500,845.4 498.9,838.7 491.7,819.6 473.6,790.6 442.6,754.8 400.1,714.8 350.4,672.1 300.2,626.9 257.0,578.7 227.8,527.5 217.5,474.6 227.8,423.6 257.0,379.7 300.2,348.8 350.4,335.1 400.1,340.3 442.6,361.6 473.6,392.6 491.7,424.5 498.9,448.2" fill="#EFEFEF" stroke="#BFBFBF" stroke-width="14" stroke-linejoin="round"/>
+    <ellipse cx="500" cy="799" rx="285" ry="51" fill="#EFEFEF" stroke="none"/><ellipse cx="500" cy="799" rx="278" ry="44" fill="none" stroke="#BFBFBF" stroke-width="14"/>
+    <polygon points="500,471.1 500.9,464.2 506.6,445.6 520.8,420.4 545.2,396.0 578.7,379.2 617.8,375.2 657.4,385.9 691.4,410.3 714.4,444.8 722.5,485.0 714.4,526.6 691.4,567.0 657.4,605.0 617.8,640.6 578.7,674.2 545.2,705.7 520.8,733.9 506.6,756.7 500.9,771.8 500,777 499.1,771.8 493.4,756.7 479.2,733.9 454.8,705.7 421.3,674.2 382.2,640.6 342.6,605.0 308.6,567.0 285.6,526.6 277.5,485.0 285.6,444.8 308.6,410.3 342.6,385.9 382.2,375.2 421.3,379.2 454.8,396.0 479.2,420.4 493.4,445.6 499.1,464.2" fill="#EFEFEF" stroke="#BFBFBF" stroke-width="14" stroke-linejoin="round"/>
+    <ellipse cx="345" cy="345" rx="52" ry="52" fill="#EFEFEF" stroke="none"/><ellipse cx="345" cy="345" rx="45" ry="45" fill="none" stroke="#BFBFBF" stroke-width="14"/>
+    <ellipse cx="430" cy="300" rx="56" ry="56" fill="#EFEFEF" stroke="none"/><ellipse cx="430" cy="300" rx="49" ry="49" fill="none" stroke="#BFBFBF" stroke-width="14"/>
+    <ellipse cx="500" cy="365" rx="54" ry="54" fill="#EFEFEF" stroke="none"/><ellipse cx="500" cy="365" rx="47" ry="47" fill="none" stroke="#BFBFBF" stroke-width="14"/>
+    <ellipse cx="575" cy="300" rx="56" ry="56" fill="#EFEFEF" stroke="none"/><ellipse cx="575" cy="300" rx="49" ry="49" fill="none" stroke="#BFBFBF" stroke-width="14"/>
+    <ellipse cx="660" cy="345" rx="52" ry="52" fill="#EFEFEF" stroke="none"/><ellipse cx="660" cy="345" rx="45" ry="45" fill="none" stroke="#BFBFBF" stroke-width="14"/>
+    <rect x="372" y="205" width="36" height="100" rx="12" fill="#EFEFEF" stroke="none"/><rect x="379" y="212" width="22" height="86" rx="5" fill="none" stroke="#BFBFBF" stroke-width="14"/>
+    <rect x="482" y="175" width="36" height="110" rx="12" fill="#EFEFEF" stroke="none"/><rect x="489" y="182" width="22" height="96" rx="5" fill="none" stroke="#BFBFBF" stroke-width="14"/>
+    <rect x="592" y="205" width="36" height="100" rx="12" fill="#EFEFEF" stroke="none"/><rect x="599" y="212" width="22" height="86" rx="5" fill="none" stroke="#BFBFBF" stroke-width="14"/>
+    <ellipse cx="390" cy="179" rx="16" ry="29" fill="#EFEFEF" stroke="none"/><ellipse cx="390" cy="179" rx="9" ry="22" fill="none" stroke="#BFBFBF" stroke-width="14"/>
+    <ellipse cx="500" cy="148" rx="16" ry="30" fill="#EFEFEF" stroke="none"/><ellipse cx="500" cy="148" rx="9" ry="23" fill="none" stroke="#BFBFBF" stroke-width="14"/>
+    <ellipse cx="610" cy="179" rx="16" ry="29" fill="#EFEFEF" stroke="none"/><ellipse cx="610" cy="179" rx="9" ry="22" fill="none" stroke="#BFBFBF" stroke-width="14"/>
+    <ellipse cx="448" cy="540" rx="28" ry="28" fill="#EFEFEF" stroke="none"/><ellipse cx="448" cy="540" rx="21" ry="21" fill="none" stroke="#BFBFBF" stroke-width="14"/>
+    <ellipse cx="448" cy="543" rx="15" ry="15" fill="#EFEFEF" stroke="none"/>
+    <ellipse cx="441" cy="533" rx="5" ry="5" fill="#EFEFEF" stroke="none"/>
+    <ellipse cx="552" cy="540" rx="28" ry="28" fill="#EFEFEF" stroke="none"/><ellipse cx="552" cy="540" rx="21" ry="21" fill="none" stroke="#BFBFBF" stroke-width="14"/>
+    <ellipse cx="552" cy="543" rx="15" ry="15" fill="#EFEFEF" stroke="none"/>
+    <ellipse cx="545" cy="533" rx="5" ry="5" fill="#EFEFEF" stroke="none"/>
+    <path d="M 547.0 614.0 A 50 36.5 0 0 1 453.0 614.0" fill="none" stroke="#BFBFBF" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="398" cy="600" r="17" fill="#D9D9D9"/>
+    <circle cx="602" cy="600" r="17" fill="#D9D9D9"/>
+    <ellipse cx="338" cy="520" rx="32" ry="32" fill="#FFFFFF" stroke="none"/><ellipse cx="338" cy="520" rx="25" ry="25" fill="none" stroke="#1A1A1A" stroke-width="14"/>
+    <polyline points="338,492 362,452" fill="none" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="665" cy="520" rx="32" ry="32" fill="#FFFFFF" stroke="none"/><ellipse cx="665" cy="520" rx="25" ry="25" fill="none" stroke="#1A1A1A" stroke-width="14"/>
+    <polyline points="665,492 642,452" fill="none" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="447.5,678 445.8,679.6 443.1,680.5 439.5,680.6 435.1,679.9 430.3,678.4 425.1,676.3 420,673.7 415.1,670.6 410.7,667.2 407.1,663.7 404.3,660.2 402.5,657.0 401.9,654.3 402.5,652 404.2,650.4 406.9,649.5 410.5,649.4 414.9,650.1 419.7,651.6 424.9,653.7 430,656.3 434.9,659.4 439.3,662.8 442.9,666.3 445.7,669.8 447.5,673.0 448.1,675.7" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="14" stroke-linejoin="round"/>
+    <polygon points="523.6,689.0 523.9,691.3 523.1,694.0 521.1,697.1 518,700.2 514.0,703.4 509.4,706.4 504.2,709.1 498.9,711.3 493.6,712.9 488.6,713.9 484.2,714.2 480.6,713.8 478.0,712.7 476.4,711.0 476.1,708.7 476.9,706.0 478.9,702.9 482,699.8 486.0,696.6 490.6,693.6 495.8,690.9 501.1,688.7 506.4,687.1 511.4,686.1 515.8,685.8 519.4,686.2 522.0,687.3" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="14" stroke-linejoin="round"/>
+    <polygon points="597.9,681.7 596.0,683 593.2,683.4 589.6,682.8 585.4,681.4 580.9,679.2 576.2,676.2 571.6,672.7 567.3,668.7 563.6,664.7 560.6,660.6 558.4,656.7 557.3,653.3 557.2,650.4 558.1,648.3 560.0,647 562.8,646.6 566.4,647.2 570.6,648.6 575.1,650.8 579.8,653.8 584.4,657.3 588.7,661.3 592.4,665.3 595.4,669.4 597.6,673.3 598.7,676.7 598.8,679.6" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="14" stroke-linejoin="round"/>
+    <polygon points="379.7,566.2 380.4,568.4 380.2,571.2 378.9,574.3 376.7,577.8 373.7,581.4 370.0,584.9 365.7,588.2 361.2,591.0 356.6,593.4 352.2,595.0 348.2,595.9 344.8,596.0 342.1,595.2 340.3,593.8 339.6,591.6 339.8,588.8 341.1,585.7 343.3,582.2 346.3,578.6 350.0,575.1 354.3,571.8 358.8,569.0 363.4,566.6 367.8,565.0 371.8,564.1 375.2,564.0 377.9,564.8" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="14" stroke-linejoin="round"/>
+    <polygon points="664.7,593.8 662.9,595.2 660.2,596.0 656.8,595.9 652.8,595.0 648.4,593.4 643.8,591.0 639.3,588.2 635.0,584.9 631.3,581.4 628.3,577.8 626.1,574.3 624.8,571.2 624.6,568.4 625.3,566.2 627.1,564.8 629.8,564.0 633.2,564.1 637.2,565.0 641.6,566.6 646.2,569.0 650.7,571.8 655.0,575.1 658.7,578.6 661.7,582.2 663.9,585.7 665.2,588.8 665.4,591.6" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="14" stroke-linejoin="round"/>
+    <polygon points="205,324.7 205.6,321.8 209.4,315.3 217.4,310.2 227.7,310.4 236.5,316.8 240,326.9 236.5,337.7 227.7,347.6 217.4,356.6 209.4,364.6 205.6,370.5 205,372.8 204.4,370.5 200.6,364.6 192.6,356.6 182.3,347.6 173.5,337.7 170,326.9 173.5,316.8 182.3,310.4 192.6,310.2 200.6,315.3 204.4,321.8" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="14" stroke-linejoin="round"/>
+    <polygon points="800,315.3 800.5,312.7 803.9,307.0 811.0,302.5 820.1,302.7 827.9,308.3 831,317.2 827.9,326.8 820.1,335.6 811.0,343.6 803.9,350.6 800.5,355.9 800,357.9 799.5,355.9 796.1,350.6 789.0,343.6 779.9,335.6 772.1,326.8 769,317.2 772.1,308.3 779.9,302.7 789.0,302.5 796.1,307.0 799.5,312.7" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="14" stroke-linejoin="round"/>
+    <polygon points="230,163 237.3,182.7 257,190 237.3,197.3 230,217 222.7,197.3 203,190 222.7,182.7" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="14" stroke-linejoin="round"/>
+    <polygon points="775,160 781.7,178.3 800,185 781.7,191.7 775,210 768.3,191.7 750,185 768.3,178.3" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="14" stroke-linejoin="round"/>
+</svg><b>Step 4</b><p>Add cherries, sprinkles and floating hearts!</p></div>
+</div>
+<h2>Colour it in!</h2>
+<p class="sub">Tap a colour, then tap a part of the drawing to fill it. Nothing is saved anywhere.</p>
+<div class="palette" id="palette">
+<button type="button" class="swatch on" data-color="#D92B4F" style="background:#D92B4F" aria-label="Colour #D92B4F"></button><button type="button" class="swatch" data-color="#FF6B9D" style="background:#FF6B9D" aria-label="Colour #FF6B9D"></button><button type="button" class="swatch" data-color="#FFB3C7" style="background:#FFB3C7" aria-label="Colour #FFB3C7"></button><button type="button" class="swatch" data-color="#FFD34D" style="background:#FFD34D" aria-label="Colour #FFD34D"></button><button type="button" class="swatch" data-color="#7AC74F" style="background:#7AC74F" aria-label="Colour #7AC74F"></button><button type="button" class="swatch" data-color="#2A9D8F" style="background:#2A9D8F" aria-label="Colour #2A9D8F"></button><button type="button" class="swatch" data-color="#4A90D9" style="background:#4A90D9" aria-label="Colour #4A90D9"></button><button type="button" class="swatch" data-color="#9B7EDE" style="background:#9B7EDE" aria-label="Colour #9B7EDE"></button><button type="button" class="swatch" data-color="#C98A4B" style="background:#C98A4B" aria-label="Colour #C98A4B"></button><button type="button" class="swatch" data-color="#2F3E46" style="background:#2F3E46" aria-label="Colour #2F3E46"></button>
+</div>
+<div class="paintbox">
+<svg id="paint-svg" viewBox="0 0 1000 1000" role="img" aria-label="Colour in the Heart Cake" xmlns="http://www.w3.org/2000/svg">
+    <polygon class="paint-region" data-i="0" points="500,456.9 501.1,448.2 508.3,424.5 526.4,392.6 557.4,361.6 599.9,340.3 649.6,335.1 699.8,348.8 743.0,379.7 772.2,423.6 782.5,474.6 772.2,527.5 743.0,578.7 699.8,626.9 649.6,672.1 599.9,714.8 557.4,754.8 526.4,790.6 508.3,819.6 501.1,838.7 500,845.4 498.9,838.7 491.7,819.6 473.6,790.6 442.6,754.8 400.1,714.8 350.4,672.1 300.2,626.9 257.0,578.7 227.8,527.5 217.5,474.6 227.8,423.6 257.0,379.7 300.2,348.8 350.4,335.1 400.1,340.3 442.6,361.6 473.6,392.6 491.7,424.5 498.9,448.2" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="14" stroke-linejoin="round"/>
+    <ellipse class="paint-region" data-i="1" cx="500" cy="799" rx="285" ry="51" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="14"/>
+    <polygon class="paint-region" data-i="2" points="500,471.1 500.9,464.2 506.6,445.6 520.8,420.4 545.2,396.0 578.7,379.2 617.8,375.2 657.4,385.9 691.4,410.3 714.4,444.8 722.5,485.0 714.4,526.6 691.4,567.0 657.4,605.0 617.8,640.6 578.7,674.2 545.2,705.7 520.8,733.9 506.6,756.7 500.9,771.8 500,777 499.1,771.8 493.4,756.7 479.2,733.9 454.8,705.7 421.3,674.2 382.2,640.6 342.6,605.0 308.6,567.0 285.6,526.6 277.5,485.0 285.6,444.8 308.6,410.3 342.6,385.9 382.2,375.2 421.3,379.2 454.8,396.0 479.2,420.4 493.4,445.6 499.1,464.2" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="14" stroke-linejoin="round"/>
+    <ellipse class="paint-region" data-i="3" cx="345" cy="345" rx="52" ry="52" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="14"/>
+    <ellipse class="paint-region" data-i="4" cx="430" cy="300" rx="56" ry="56" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="14"/>
+    <ellipse class="paint-region" data-i="5" cx="500" cy="365" rx="54" ry="54" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="14"/>
+    <ellipse class="paint-region" data-i="6" cx="575" cy="300" rx="56" ry="56" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="14"/>
+    <ellipse class="paint-region" data-i="7" cx="660" cy="345" rx="52" ry="52" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="14"/>
+    <rect class="paint-region" data-i="8" x="372" y="205" width="36" height="100" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="14"/>
+    <rect class="paint-region" data-i="9" x="482" y="175" width="36" height="110" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="14"/>
+    <rect class="paint-region" data-i="10" x="592" y="205" width="36" height="100" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="14"/>
+    <ellipse class="paint-region" data-i="11" cx="390" cy="179" rx="16" ry="29" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="14"/>
+    <ellipse class="paint-region" data-i="12" cx="500" cy="148" rx="16" ry="30" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="14"/>
+    <ellipse class="paint-region" data-i="13" cx="610" cy="179" rx="16" ry="29" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="14"/>
+    <ellipse class="paint-region" data-i="14" cx="448" cy="540" rx="28" ry="28" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="14"/>
+    <ellipse class="paint-region" data-i="15" cx="448" cy="543" rx="15" ry="15" fill="#FFFFFF" stroke="none"/>
+    <ellipse class="paint-region" data-i="16" cx="441" cy="533" rx="5" ry="5" fill="#FFFFFF" stroke="none"/>
+    <ellipse class="paint-region" data-i="17" cx="552" cy="540" rx="28" ry="28" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="14"/>
+    <ellipse class="paint-region" data-i="18" cx="552" cy="543" rx="15" ry="15" fill="#FFFFFF" stroke="none"/>
+    <ellipse class="paint-region" data-i="19" cx="545" cy="533" rx="5" ry="5" fill="#FFFFFF" stroke="none"/>
+    <path class="paint-fixed" d="M 547.0 614.0 A 50 36.5 0 0 1 453.0 614.0" fill="none" stroke="#1A1A1A" stroke-width="12" stroke-linecap="round"/>
+    <circle class="paint-region" data-i="21" cx="398" cy="600" r="17" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
+    <circle class="paint-region" data-i="22" cx="602" cy="600" r="17" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
+    <ellipse class="paint-region" data-i="23" cx="338" cy="520" rx="32" ry="32" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="14"/>
+    <polyline class="paint-fixed" points="338,492 362,452" fill="none" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse class="paint-region" data-i="25" cx="665" cy="520" rx="32" ry="32" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="14"/>
+    <polyline class="paint-fixed" points="665,492 642,452" fill="none" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon class="paint-region" data-i="27" points="447.5,678 445.8,679.6 443.1,680.5 439.5,680.6 435.1,679.9 430.3,678.4 425.1,676.3 420,673.7 415.1,670.6 410.7,667.2 407.1,663.7 404.3,660.2 402.5,657.0 401.9,654.3 402.5,652 404.2,650.4 406.9,649.5 410.5,649.4 414.9,650.1 419.7,651.6 424.9,653.7 430,656.3 434.9,659.4 439.3,662.8 442.9,666.3 445.7,669.8 447.5,673.0 448.1,675.7" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="14" stroke-linejoin="round"/>
+    <polygon class="paint-region" data-i="28" points="523.6,689.0 523.9,691.3 523.1,694.0 521.1,697.1 518,700.2 514.0,703.4 509.4,706.4 504.2,709.1 498.9,711.3 493.6,712.9 488.6,713.9 484.2,714.2 480.6,713.8 478.0,712.7 476.4,711.0 476.1,708.7 476.9,706.0 478.9,702.9 482,699.8 486.0,696.6 490.6,693.6 495.8,690.9 501.1,688.7 506.4,687.1 511.4,686.1 515.8,685.8 519.4,686.2 522.0,687.3" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="14" stroke-linejoin="round"/>
+    <polygon class="paint-region" data-i="29" points="597.9,681.7 596.0,683 593.2,683.4 589.6,682.8 585.4,681.4 580.9,679.2 576.2,676.2 571.6,672.7 567.3,668.7 563.6,664.7 560.6,660.6 558.4,656.7 557.3,653.3 557.2,650.4 558.1,648.3 560.0,647 562.8,646.6 566.4,647.2 570.6,648.6 575.1,650.8 579.8,653.8 584.4,657.3 588.7,661.3 592.4,665.3 595.4,669.4 597.6,673.3 598.7,676.7 598.8,679.6" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="14" stroke-linejoin="round"/>
+    <polygon class="paint-region" data-i="30" points="379.7,566.2 380.4,568.4 380.2,571.2 378.9,574.3 376.7,577.8 373.7,581.4 370.0,584.9 365.7,588.2 361.2,591.0 356.6,593.4 352.2,595.0 348.2,595.9 344.8,596.0 342.1,595.2 340.3,593.8 339.6,591.6 339.8,588.8 341.1,585.7 343.3,582.2 346.3,578.6 350.0,575.1 354.3,571.8 358.8,569.0 363.4,566.6 367.8,565.0 371.8,564.1 375.2,564.0 377.9,564.8" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="14" stroke-linejoin="round"/>
+    <polygon class="paint-region" data-i="31" points="664.7,593.8 662.9,595.2 660.2,596.0 656.8,595.9 652.8,595.0 648.4,593.4 643.8,591.0 639.3,588.2 635.0,584.9 631.3,581.4 628.3,577.8 626.1,574.3 624.8,571.2 624.6,568.4 625.3,566.2 627.1,564.8 629.8,564.0 633.2,564.1 637.2,565.0 641.6,566.6 646.2,569.0 650.7,571.8 655.0,575.1 658.7,578.6 661.7,582.2 663.9,585.7 665.2,588.8 665.4,591.6" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="14" stroke-linejoin="round"/>
+    <polygon class="paint-region" data-i="32" points="205,324.7 205.6,321.8 209.4,315.3 217.4,310.2 227.7,310.4 236.5,316.8 240,326.9 236.5,337.7 227.7,347.6 217.4,356.6 209.4,364.6 205.6,370.5 205,372.8 204.4,370.5 200.6,364.6 192.6,356.6 182.3,347.6 173.5,337.7 170,326.9 173.5,316.8 182.3,310.4 192.6,310.2 200.6,315.3 204.4,321.8" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="14" stroke-linejoin="round"/>
+    <polygon class="paint-region" data-i="33" points="800,315.3 800.5,312.7 803.9,307.0 811.0,302.5 820.1,302.7 827.9,308.3 831,317.2 827.9,326.8 820.1,335.6 811.0,343.6 803.9,350.6 800.5,355.9 800,357.9 799.5,355.9 796.1,350.6 789.0,343.6 779.9,335.6 772.1,326.8 769,317.2 772.1,308.3 779.9,302.7 789.0,302.5 796.1,307.0 799.5,312.7" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="14" stroke-linejoin="round"/>
+    <polygon class="paint-region" data-i="34" points="230,163 237.3,182.7 257,190 237.3,197.3 230,217 222.7,197.3 203,190 222.7,182.7" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="14" stroke-linejoin="round"/>
+    <polygon class="paint-region" data-i="35" points="775,160 781.7,178.3 800,185 781.7,191.7 775,210 768.3,191.7 750,185 768.3,178.3" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="14" stroke-linejoin="round"/>
+</svg>
+</div>
+<p><button class="reset" id="reset" type="button">Start over</button></p>
+<footer>From &lsquo;How to Draw Cute Valentine's Day for Kids&rsquo; by MD. SAIF SIAM<br><a href="../">&larr; Draw-Alive home</a></footer>
+</main>
+<script>
+(function(){
+var stage=document.getElementById('stage'),wrap=document.getElementById('wrap'),bubble=document.getElementById('bubble'),t=null;
+var speed=1;
+function showBubble(){
+bubble.classList.add('show');clearTimeout(t);t=setTimeout(function(){bubble.classList.remove('show')},1400/speed);
+}
+// --- tap the vehicle: it RUNS in place (rocks forward/back with a
+// moving road under it) and says hello. It stays on the ground. The
+// 'drive' class is removed when its animation ends, so the road stops too.
+function drive(){
+wrap.classList.remove('drive');void wrap.offsetWidth;wrap.classList.add('drive');
+showBubble();
+}
+wrap.addEventListener('animationend',function(e){
+if(e.animationName==='drive'){wrap.classList.remove('drive');}
+});
+stage.addEventListener('click',drive);
+// --- replay speed: the speed buttons change ONLY the drawing speed
+// (CSS --speed drives the stroke drawing, fills, road and run).
+// The voice narration ALWAYS plays at normal speed (playbackRate 1),
+// and so does the vehicle sound — 2026-11-20 ~00:33, SAIF.
+var speedBtns=document.querySelectorAll('.speeds button');
+function setSpeed(s){
+speed=s;
+document.documentElement.style.setProperty('--speed',s);
+speedBtns.forEach(function(b){b.classList.toggle('on',parseFloat(b.dataset.speed)===s)});
+restartDraw();
+}
+speedBtns.forEach(function(b){b.addEventListener('click',function(){setSpeed(parseFloat(b.dataset.speed))});});
+// --- stroke-by-stroke drawing: highlight the step card being drawn,
+// and restart the drawing from the beginning at the current speed ---
+// Each main-stage element carries data-step / data-start / data-end
+// (seconds at 1x, written by the builder in book step order). The CSS
+// animations auto-play on page load (visual only — the sound is
+// handled by the auto-beep below, which tries once on load and falls
+// back to the first tap); restarting
+// toggles the animation off and on so every element replays from its
+// own delay at the new speed. Step highlights are setTimeouts scaled
+// by the same speed, so they stay in sync with the drawing.
+var drawEls=document.querySelectorAll('#wrap .draw-stroke, #wrap .draw-fill');
+var stepCards=document.querySelectorAll('.stepcard');
+var drawTimers=[];
+function clearDrawTimers(){drawTimers.forEach(function(t){clearTimeout(t)});drawTimers=[];}
+function scheduleStepHighlights(){
+clearDrawTimers();
+stepCards.forEach(function(c){c.classList.remove('active')});
+var windows=[[],[],[],[]];
+drawEls.forEach(function(el){
+var k=parseInt(el.dataset.step||'0',10);
+if(k<0||k>3)return;
+windows[k].push([parseFloat(el.dataset.start||'0'),parseFloat(el.dataset.end||'0')]);
+});
+windows.forEach(function(w,k){
+if(!w.length||!stepCards[k])return;
+var s=Math.min.apply(null,w.map(function(p){return p[0]}));
+var e=Math.max.apply(null,w.map(function(p){return p[1]}));
+drawTimers.push(setTimeout(function(){stepCards[k].classList.add('active')},s*1000/speed));
+drawTimers.push(setTimeout(function(){stepCards[k].classList.remove('active')},e*1000/speed));
+});
+}
+function restartDraw(){
+clearDrawTimers();
+stepCards.forEach(function(c){c.classList.remove('active')});
+drawEls.forEach(function(el){el.style.animation='none';});
+void wrap.offsetWidth;
+drawEls.forEach(function(el){el.style.animation='';});
+scheduleStepHighlights();
+}
+scheduleStepHighlights();
+// --- narration: name -> info1 -> info2 -> info3 -> info4 -> fact,
+// voice ONLY — no vehicle sound (2026-11-20, SAIF) ---
+var btn=document.getElementById('hear');
+var clips=['name.mp3', 'info1.mp3', 'info2.mp3', 'info3.mp3', 'info4.mp3', 'fact.mp3'].map(function(f){var a=new Audio(f);a.preload='auto';return a;});
+var sfx=new Audio('sound.mp3');
+if(sfx){sfx.volume=0.3;sfx.loop=false;sfx.preload='auto';}
+var playing=false;
+function playNext(i){
+if(i>=clips.length){btn.disabled=false;btn.textContent='Hear it!';playing=false;return;}
+var a=clips[i];a.playbackRate=1;
+a.onended=function(){playNext(i+1)};
+a.onerror=function(){playNext(i+1)};
+a.play().catch(function(){playNext(i+1)});
+}
+btn.addEventListener('click',function(){
+if(playing)return;
+playing=true;btn.disabled=true;btn.textContent='Playing...';
+drive();
+restartDraw();
+playNext(0);
+});
+// --- auto-beep: the vehicle sound plays ONCE by itself ---
+// Browsers block sound until the user has tapped something, so the
+// page tries once on load and, if that is blocked, plays once on the
+// FIRST tap anywhere instead. Exactly once, never a loop. The sound
+// is only ever played as a one-shot (auto-beep and beep button);
+// "Hear it!" plays narration only and never touches it.
+var beepPlayed=false;
+function tryAutoBeep(){
+if(beepPlayed||!sfx)return;
+sfx.loop=false;
+sfx.playbackRate=1;
+var p=sfx.play();
+if(p&&p.then){
+p.then(function(){beepPlayed=true;showBubble();}).catch(function(){});
+}else{beepPlayed=true;showBubble();}
+}
+document.addEventListener('pointerdown',function(){tryAutoBeep();});
+tryAutoBeep();
+// --- beep button: plays ONLY the vehicle sound, as often as tapped ---
+var beepBtn=document.getElementById('beep');
+if(beepBtn&&sfx){
+beepBtn.addEventListener('click',function(){
+drive();
+sfx.loop=false;
+sfx.currentTime=0;
+sfx.playbackRate=1;
+sfx.play().catch(function(){});
+});
+}
+// --- tap-to-colour: palette + tappable regions, client-side only ---
+var current='#D92B4F';
+var swatches=document.querySelectorAll('.swatch');
+swatches.forEach(function(s){
+s.addEventListener('click',function(){
+current=s.dataset.color;
+swatches.forEach(function(x){x.classList.toggle('on',x===s)});
+});
+});
+document.querySelectorAll('.paint-region').forEach(function(r){
+r.addEventListener('click',function(){r.setAttribute('fill',current);});
+});
+document.getElementById('reset').addEventListener('click',function(){
+document.querySelectorAll('.paint-region').forEach(function(r){r.setAttribute('fill','#FFFFFF');});
+});
+})();
+</script>
+</body>
+</html>
